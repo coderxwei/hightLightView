@@ -1,0 +1,11 @@
+# HighLight 构建依赖
+# 使用: pip install -r requirements-build.txt
+
+# 打包工具
+pyinstaller>=5.0
+pyinstaller-hooks-contrib>=2023.0
+
+# 注意: 如果需要更小的打包体积，可以使用CPU版本的PyTorch
+# 先卸载GPU版本: pip uninstall torch torchvision torchaudio
+# 然后安装CPU版本:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
