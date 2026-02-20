@@ -120,10 +120,9 @@ hiddenimports = [
     'preprocessing.band_selection',
 ]
 
-# 收集子模块
-hiddenimports += collect_submodules('torch')
-hiddenimports += collect_submodules('scipy')
-hiddenimports += collect_submodules('h5py')
+# 注意：不要使用 collect_submodules 收集大型库的所有子模块
+# 这会导致构建非常慢且包含大量不必要的模块
+# 只在必要时手动添加特定的隐式导入
 
 # ============== 数据文件 ==============
 datas = []
@@ -163,7 +162,7 @@ except Exception as e:
     print(f"警告: 无法收集 rasterio 动态库: {e}")
 
 # ============== 排除项 ==============
-# 排除不必要的大型模块以减小体积
+# 排除不必要的大型模块以减小体积和加快构建
 excludes = [
     # Tkinter 相关
     'tkinter',
@@ -184,13 +183,43 @@ excludes = [
     'IPython',
     'jupyter',
     'notebook',
+    'nbconvert',
+    'nbformat',
     'pytest',
     'sphinx',
     'docutils',
     
-    # TensorBoard（可选，减小体积）
+    # TensorBoard
     'tensorboard',
     'torch.utils.tensorboard',
+    
+    # 测试模块（大幅减少体积）
+    'torch.testing',
+    'scipy.testing',
+    'numpy.testing',
+    'h5py.tests',
+    'matplotlib.testing',
+    'PIL.tests',
+    
+    # 不需要的大型库
+    'skimage',           # scikit-image
+    'sklearn',           # scikit-learn
+    'astropy',
+    'panel',
+    'plotly',
+    'bokeh',
+    'altair',
+    'sympy',
+    'ipympl',
+    'intake',
+    
+    # 其他不需要的模块
+    'PyQt5.QtWebEngine',
+    'PyQt5.QtWebEngineWidgets',
+    'PyQt5.QtWebEngineCore',
+    'PyQt5.QtQuick',
+    'PyQt5.QtQuickWidgets',
+    'PyQt5.QtQml',
 ]
 
 # ============== Analysis ==============
